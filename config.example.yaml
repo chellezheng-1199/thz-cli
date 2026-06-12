@@ -1,0 +1,24 @@
+
+# ---------- HTTP 服务端 ----------
+server:
+  addr: ":8080"                         # 监听地址（对应 THZ_ADDR）
+  index_root: "./data/index"            # 索引持久化目录（对应 THZ_INDEX_DIR）
+  pdf_root: "./pdfs"                    # PDF 语料根目录（对应 THZ_PDF_ROOT）
+  markdown_dir: "./data/markitdown"     # markitdown 输出目录（对应 THZ_MARKDOWN_DIR）
+  ingest_report: "./data/ingest_report.jsonl"  # 入库报告路径（对应 THZ_INGEST_REPORT）
+
+# ---------- Embedding 服务 ----------
+embedding:
+  ollama_url: "http://127.0.0.1:11434" # Ollama 地址（对应 OLLAMA_URL）
+  model: "nomic-embed-text"             # Embedding 模型名（对应 THZ_EMBED_MODEL）
+
+# ---------- LLM 服务 ----------
+llm:
+  api_url: "https://api.deepseek.com/v1" # LLM API 地址（对应 LLM_API_URL）
+  api_key: ""                            # LLM API 密钥（对应 LLM_API_KEY），建议用环境变量注入，勿硬编码
+  model: "deepseek-chat"                 # LLM 模型名（对应 LLM_MODEL）
+
+# ---------- CLI 客户端 ----------
+client:
+  api_url: "http://127.0.0.1:8080"      # RAG 服务地址（对应 THZ_API_URL）
+  pdf_root: "./pdfs"                    # 本地 PDF 根目录（对应 THZ_PDF_ROOT）
